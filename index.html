@@ -198,6 +198,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.leadconnectorhq.com">
+<link rel="preconnect" href="https://fast.wistia.com">
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/eqeaatma2n.js" async type="module"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: confident sales home page for a B2B lead gen firm, styled after the competitor look the person chose
@@ -253,7 +256,9 @@ p{margin:0}
 /* vsl */
 .vsl{max-width:960px;margin:clamp(36px,5vw,56px) auto 0}
 .vlabel{font-size:clamp(19px,2vw,24px);font-weight:700;margin-bottom:18px}
-.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#0f1b55,#050a2a 60%);box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(247,213,87,.35);display:grid;place-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#050a2a;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(247,213,87,.35)}
+.player wistia-player{display:block;width:100%;height:100%}
+wistia-player[media-id='eqeaatma2n']:not(:defined){background:center / cover no-repeat url('https://fast.wistia.com/embed/medias/eqeaatma2n/swatch');filter:blur(5px)}
 .player svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .pbtn{position:relative;width:clamp(72px,10vw,104px);height:clamp(72px,10vw,104px);border-radius:50%;background:var(--ac);border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 12px rgba(247,213,87,.18);transition:transform .15s}
 .pbtn:hover{transform:scale(1.06)}
@@ -424,18 +429,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="badge"><span class="av"><i></i><i></i><i></i></span><span class="sep"></span><span class="stars">★★★★★</span>Trusted by 6+ UK roofers</div>
     <h1>Scale your roofing business to <em>multiple 7 figures.</em></h1>
     <p class="lede">Roofing lead generation for UK roofers. We find local homeowners, qualify them and book them exclusively to your business. All you do is turn up, quote, win and scale.</p>
-    <div class="vsl" id="vsl" hidden>
+    <div class="vsl" id="vsl">
       <p class="vlabel">Watch how we helped book a roofer <em>£30k of jobs in 2 weeks</em></p>
-      <div class="player phbox">
-        <svg class="bg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <g fill="#f7d557" opacity=".07">
-            <path d="M0 90V58l18-14 18 14v32z"/><path d="M34 90V52l22-18 22 18v38z"/><path d="M76 90V60l16-12 16 12v30z"/><path d="M106 90V50l24-20 24 20v40z"/><path d="M150 90V62l14-11 14 11v28z"/>
-          </g>
-        </svg>
-        <button class="pbtn" id="play" aria-label="Play video"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#171212"/></svg></button>
-        <div class="vcap"><strong>Your VSL goes here</strong><span class="ph">Video file or YouTube/Vimeo link needed</span></div>
+      <div class="player">
+        <wistia-player media-id="eqeaatma2n" aspect="1.7777777777777777"></wistia-player>
       </div>
-      <p class="vnote" id="vmsg"></p>
     </div>
     <div class="cta"><a class="btn" href="#book">Book your free strategy call →</a><p class="sub">Free 30 min call · No obligation · No hard sell</p></div>
   </div>
@@ -554,7 +552,6 @@ const cro=new ResizeObserver(()=>place(false));cro.observe(cf);place(false);
 
 
 const dlg=$('bookdlg');document.addEventListener('click',e=>{const a=e.target.closest('a[href="#book"]');if(!a)return;e.preventDefault();$('menu').hidden=true;if(dlg.showModal)dlg.showModal();else location.hash='book'});$('dclose').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('play').addEventListener('click',()=>{$('vmsg').textContent='Preview only. Your VSL will play here once you send the video.'});
 const b=$('burger'),m=$('menu');
 b.addEventListener('click',()=>{m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});
 m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded','false')}});
