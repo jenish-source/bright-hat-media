@@ -1,6 +1,19 @@
 [build]
   publish = "."
 
+# Short links for social bios: tagged with UTMs so GA4 shows where visitors came from.
+[[redirects]]
+  from = "/fb"
+  to = "/?utm_source=facebook&utm_medium=social&utm_campaign=fb_page_bio"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=ig_profile_bio"
+  status = 302
+  force = true
+
 # Send the Netlify preview address to the real domain so Google only sees one copy.
 [[redirects]]
   from = "https://bright-hat-media.netlify.app/*"
