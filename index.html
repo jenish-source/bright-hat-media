@@ -8,8 +8,28 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
-(function(){try{var c=JSON.parse(localStorage.getItem('bhm_consent')||'null');if(c&&c.v===1){gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'});}}catch(e){}})();
+(function(){try{var c=JSON.parse(localStorage.getItem('bhm_consent')||'null');if(c&&c.v===1){gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'});window.bhmMarketing=!!c.m;}}catch(e){}})();
 </script>
+<!-- Meta Pixel: only loads after the visitor accepts marketing cookies -->
+<script>
+window.bhmPixel=function(on){
+  if(!on){if(window.fbq)fbq('consent','revoke');return;}
+  if(window.fbq){fbq('consent','grant');return;}
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent','grant');
+  fbq('init', '1480827084235915');
+  fbq('track', 'PageView');
+};
+</script>
+<script>if(window.bhmMarketing)bhmPixel(true);</script>
+<!-- End Meta Pixel -->
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -543,7 +563,7 @@ m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.hidden=true;b.setAtt
 
 <div class="ck" id="ck" role="dialog" aria-labelledby="cktitle" aria-describedby="cktext" hidden>
   <h2 id="cktitle">Cookies on Bright Hat Media</h2>
-  <p id="cktext">We use essential cookies to make the site and booking form work. With your OK we'd also like analytics cookies to see how the site is used, and marketing cookies to measure our ads. You can change this any time under Cookie settings.</p>
+  <p id="cktext">We use essential cookies to make the site and booking form work. With your OK we'd also like analytics cookies to see how the site is used, and marketing cookies (Google and Meta) to measure our ads. You can change this any time under Cookie settings.</p>
   <div class="opts" id="ckopts" hidden>
     <label><input type="checkbox" checked disabled><div><b>Essential</b><span>Always on. Needed for the site and booking form.</span></div></label>
     <label><input type="checkbox" id="cka"><div><b>Analytics</b><span>Counts visits and shows which pages help.</span></div></label>
@@ -562,6 +582,7 @@ function get(){try{var c=JSON.parse(localStorage.getItem('bhm_consent')||'null')
 function save(a,m){var c={v:1,a:!!a,m:!!m,t:new Date().toISOString()};try{localStorage.setItem('bhm_consent',JSON.stringify(c))}catch(e){}
   gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});
   dataLayer.push({event:'consent_update',consent_analytics:!!a,consent_marketing:!!m});
+  try{bhmPixel(!!m)}catch(e){}
   ck.hidden=true;opts.hidden=true;more.textContent='Manage';}
 function open(){var c=get();A.checked=!!(c&&c.a);M.checked=!!(c&&c.m);ck.hidden=false;}
 document.getElementById('ckyes').addEventListener('click',function(){save(true,true)});
