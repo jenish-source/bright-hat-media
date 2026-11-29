@@ -1,2 +1,31 @@
 [build]
   publish = "."
+
+# Send the Netlify preview address to the real domain so Google only sees one copy.
+[[redirects]]
+  from = "https://bright-hat-media.netlify.app/*"
+  to = "https://brighthatmedia.co.uk/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Reels, thumbnails and images rarely change: let browsers keep them for a week.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/og-image.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
