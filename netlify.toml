@@ -9,6 +9,12 @@
   force = true
 
 [[redirects]]
+  from = "/gb"
+  to = "/?utm_source=google&utm_medium=organic&utm_campaign=gbp_profile"
+  status = 302
+  force = true
+
+[[redirects]]
   from = "/ig"
   to = "/?utm_source=instagram&utm_medium=social&utm_campaign=ig_profile_bio"
   status = 302
