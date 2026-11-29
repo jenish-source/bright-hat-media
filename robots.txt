@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://brighthatmedia.co.uk/sitemap.xml
