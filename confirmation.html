@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Thank-you page shown after the GHL "Website Form" is submitted. Not for search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<script>
+// Drop any query string (form tools can append name/email/phone) before GTM or the pixel read the URL.
+try{if(location.search||location.hash)history.replaceState(null,'',location.pathname)}catch(e){}
+</script>
+<!-- Consent Mode v2: everything except essentials is off until the visitor chooses -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
+(function(){try{var c=JSON.parse(localStorage.getItem('bhm_consent')||'null');if(c&&c.v===1){gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'});window.bhmMarketing=!!c.m;}}catch(e){}})();
+</script>
+<!-- Meta Pixel: only loads after the visitor accepts marketing cookies. On this page it also sends one Lead event. -->
+<script>
+window.bhmLead=function(){
+  // One Lead per visit to this page, even if they refresh or accept cookies later.
+  try{if(sessionStorage.getItem('bhm_lead_sent'))return;sessionStorage.setItem('bhm_lead_sent','1')}catch(e){}
+  fbq('track','Lead');
+};
+window.bhmPixel=function(on){
+  if(!on){if(window.fbq)fbq('consent','revoke');return;}
+  if(window.fbq){fbq('consent','grant');bhmLead();return;}
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent','grant');
+  fbq('init', '1480827084235915');
+  fbq('track', 'PageView');
+  bhmLead();
+};
+</script>
+<script>if(window.bhmMarketing)bhmPixel(true);</script>
+<!-- End Meta Pixel -->
+<script>dataLayer.push({event:'generate_lead',form_name:'Website Form'});</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N2DRKDB2');</script>
+<!-- End Google Tag Manager -->
+<title>You're booked in | Bright Hat Media</title>
+<meta name="description" content="Thanks for booking a call with Bright Hat Media.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fast.wistia.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#01031f;--card:#0b1136;--line:#1f2652;--ink:#fff;--mute:#aeb2cc;--gr:#67c74f;--py:#f8f096;--ac:#f7d657;--ac2:#ffe388;--dk:#171212}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+img{max-width:100%}
+h1,h2{font-family:Poppins,Inter,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(32px,5.4vw,64px)}
+em{font-style:normal;color:var(--gr)}
+p{margin:0}
+.px{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-top:12px}
+.navbar{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(1,3,25,.88);border:1px solid var(--line);border-radius:18px;padding:10px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo img{width:44px;height:auto;display:block}
+.back{color:var(--mute);font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--ink)}
+main{flex:1;background:radial-gradient(ellipse 80% 60% at 50% 0%,#13226a 0%,rgba(1,3,31,0) 70%),var(--bg);text-align:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(48px,7vw,96px)}
+.wrap{max-width:1160px;margin:0 auto}
+.ok{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:6px 16px 6px 6px;font-size:14px;font-weight:600;margin-bottom:24px}
+.ok i{width:28px;height:28px;border-radius:50%;background:var(--gr);display:grid;place-items:center}
+h1{max-width:15em;margin-inline:auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--py);font-weight:500;max-width:34em;margin:20px auto 0}
+.vsl{max-width:960px;margin:clamp(30px,4.5vw,48px) auto 0}
+.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#050a2a;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(247,213,87,.35)}
+.player wistia-player{display:block;width:100%;height:100%}
+.soon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--mute);font-weight:600;background:linear-gradient(160deg,#0f1b55,#050a2a)}
+.soon span{width:clamp(72px,10vw,104px);height:clamp(72px,10vw,104px);border-radius:50%;background:var(--ac);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(247,213,87,.18)}
+.next{max-width:760px;margin:clamp(36px,5vw,56px) auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,32px);text-align:left}
+.next h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
+.next ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:n}
+.next li{display:flex;gap:14px;align-items:flex-start;color:var(--mute)}
+.next li::before{counter-increment:n;content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:var(--dk);font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.next b{color:var(--ink)}
+.next a{color:var(--ac);font-weight:600;text-decoration:none;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+.fcols{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.fcols a{text-decoration:none}.fcols a:hover{color:var(--ink)}
+.fcols button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.fcols button:hover{color:var(--ink)}
+/* cookie consent (same as home page) */
+.ck{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;max-width:560px;margin-left:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);font-size:15px;line-height:1.5;text-align:left}
+.ck h2{font:700 17px/1.3 Poppins,Inter,sans-serif;margin:0 0 6px}
+.ck p{margin:0 0 14px;color:var(--mute)}
+.ck .row{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{flex:1 1 140px;min-height:46px;border-radius:999px;font:600 15px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px}
+.ck button.yes{background:var(--ac);color:var(--dk);border-color:var(--ac)}
+.ck button:focus-visible{outline:2px solid var(--py);outline-offset:2px}
+.ck .opts{display:grid;gap:10px;margin:0 0 14px}
+.ck label{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ck label input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gr);flex:none}
+.ck label span{color:var(--mute);font-size:14px}.ck label b{color:var(--ink);display:block;font-size:15px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2DRKDB2"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="top px">
+  <div class="navbar">
+    <a class="logo" href="/" aria-label="Bright Hat Media home"><img src="/favicon.png" alt="" width="44" height="35">Bright Hat Media</a>
+    <a class="back" href="/">← Home</a>
+  </div>
+</div>
+
+<main class="px">
+  <div class="wrap">
+    <div class="ok"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#01031f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Thanks, we've got your details</div>
+    <h1>Watch this short message <em>from our founder</em></h1>
+    <p class="lede">Before your call, take two minutes to watch this. It explains what happens next and how to get the most from the call.</p>
+
+    <div class="vsl">
+      <!-- Founder video: put the Wistia media id in data-media-id (e.g. data-media-id="abc123xyz"). Empty shows the "coming soon" panel. -->
+      <div class="player" id="player" data-media-id="">
+        <div class="soon" id="soon"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#171212"/></svg></span>Video coming soon</div>
+      </div>
+    </div>
+
+    <section class="next" aria-labelledby="nexth">
+      <h2 id="nexth">What happens <em>next</em></h2>
+      <ol>
+        <li><span><b>Check your phone.</b> We'll be in touch shortly from <a href="tel:+447723573358">+44 7723 573358</a>, so save the number.</span></li>
+        <li><span><b>Turn up to the call.</b> We'll check your area is still open and show you what your campaign would look like.</span></li>
+        <li><span><b>Get an honest answer.</b> If we can help you fill your diary with roofing jobs, we'll tell you how. If not, we'll say so.</span></li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<footer class="px">
+  <div class="fcols">
+    <span>© Bright Hat Media · 124 City Road, London</span>
+    <a href="tel:+447723573358">+44 7723 573358</a>
+    <a href="mailto:jenish@brighthatmedia.co.uk">jenish@brighthatmedia.co.uk</a>
+    <button type="button" id="ckopen">Cookie settings</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+var p=document.getElementById('player'),id=(p.getAttribute('data-media-id')||'').trim();
+if(!/^[a-z0-9]+$/i.test(id))return;
+var s=document.createElement('script');s.src='https://fast.wistia.com/player.js';s.async=true;document.head.appendChild(s);
+var e=document.createElement('script');e.src='https://fast.wistia.com/embed/'+id+'.js';e.type='module';e.async=true;document.head.appendChild(e);
+p.innerHTML='<wistia-player media-id="'+id+'" aspect="1.7777777777777777"></wistia-player>';
+})();
+</script>
+
+<div class="ck" id="ck" role="dialog" aria-labelledby="cktitle" aria-describedby="cktext" hidden>
+  <h2 id="cktitle">Cookies on Bright Hat Media</h2>
+  <p id="cktext">We use essential cookies to make the site and booking form work. With your OK we'd also like analytics cookies to see how the site is used, and marketing cookies (Google and Meta) to measure our ads. You can change this any time under Cookie settings.</p>
+  <div class="opts" id="ckopts" hidden>
+    <label><input type="checkbox" checked disabled><div><b>Essential</b><span>Always on. Needed for the site and booking form.</span></div></label>
+    <label><input type="checkbox" id="cka"><div><b>Analytics</b><span>Counts visits and shows which pages help.</span></div></label>
+    <label><input type="checkbox" id="ckm"><div><b>Marketing</b><span>Measures our ads on Google and Facebook.</span></div></label>
+  </div>
+  <div class="row">
+    <button type="button" id="ckno">Reject all</button>
+    <button type="button" id="ckmore">Manage</button>
+    <button type="button" class="yes" id="ckyes">Accept all</button>
+  </div>
+</div>
+<script>
+(function(){
+var ck=document.getElementById('ck'),opts=document.getElementById('ckopts'),more=document.getElementById('ckmore'),A=document.getElementById('cka'),M=document.getElementById('ckm');
+function get(){try{var c=JSON.parse(localStorage.getItem('bhm_consent')||'null');return c&&c.v===1?c:null}catch(e){return null}}
+function save(a,m){var c={v:1,a:!!a,m:!!m,t:new Date().toISOString()};try{localStorage.setItem('bhm_consent',JSON.stringify(c))}catch(e){}
+  gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});
+  dataLayer.push({event:'consent_update',consent_analytics:!!a,consent_marketing:!!m});
+  try{bhmPixel(!!m)}catch(e){}
+  ck.hidden=true;opts.hidden=true;more.textContent='Manage';}
+function open(){var c=get();A.checked=!!(c&&c.a);M.checked=!!(c&&c.m);ck.hidden=false;}
+document.getElementById('ckyes').addEventListener('click',function(){save(true,true)});
+document.getElementById('ckno').addEventListener('click',function(){save(false,false)});
+more.addEventListener('click',function(){if(opts.hidden){opts.hidden=false;more.textContent='Save choices'}else save(A.checked,M.checked)});
+document.getElementById('ckopen').addEventListener('click',function(){open();opts.hidden=false;more.textContent='Save choices'});
+if(!get())open();
+})();
+</script>
+</body>
+</html>
