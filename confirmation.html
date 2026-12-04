@@ -58,6 +58,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fast.wistia.com">
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/qsegbuwkuk.js" async type="module"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#01031f;--card:#0b1136;--line:#1f2652;--ink:#fff;--mute:#aeb2cc;--gr:#67c74f;--py:#f8f096;--ac:#f7d657;--ac2:#ffe388;--dk:#171212}
@@ -85,10 +87,9 @@ main{flex:1;background:radial-gradient(ellipse 80% 60% at 50% 0%,#13226a 0%,rgba
 h1{max-width:15em;margin-inline:auto}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--py);font-weight:500;max-width:34em;margin:20px auto 0}
 .vsl{max-width:960px;margin:clamp(30px,4.5vw,48px) auto 0}
-.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#050a2a;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(247,213,87,.35)}
+.player{position:relative;aspect-ratio:9/16;width:min(100%,380px);margin:0 auto;border-radius:22px;overflow:hidden;background:#050a2a;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(247,213,87,.35)}
 .player wistia-player{display:block;width:100%;height:100%}
-.soon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--mute);font-weight:600;background:linear-gradient(160deg,#0f1b55,#050a2a)}
-.soon span{width:clamp(72px,10vw,104px);height:clamp(72px,10vw,104px);border-radius:50%;background:var(--ac);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(247,213,87,.18)}
+wistia-player[media-id='qsegbuwkuk']:not(:defined){background:center / cover no-repeat url('https://fast.wistia.com/embed/medias/qsegbuwkuk/swatch');filter:blur(5px)}
 .next{max-width:760px;margin:clamp(36px,5vw,56px) auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,32px);text-align:left}
 .next h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
 .next ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:n}
@@ -132,12 +133,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="ok"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#01031f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Thanks, we've got your details</div>
     <h1>Watch this short message <em>from our founder</em></h1>
-    <p class="lede">Before your call, take two minutes to watch this. It explains what happens next and how to get the most from the call.</p>
+    <p class="lede">Before your call, watch this short video. It explains what happens next and how to get the most from the call.</p>
 
     <div class="vsl">
-      <!-- Founder video: put the Wistia media id in data-media-id (e.g. data-media-id="abc123xyz"). Empty shows the "coming soon" panel. -->
-      <div class="player" id="player" data-media-id="">
-        <div class="soon" id="soon"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#171212"/></svg></span>Video coming soon</div>
+      <!-- Founder video (Wistia qsegbuwkuk, vertical 9:16). To swap it, change the media id here and in the two Wistia lines in <head>. -->
+      <div class="player" id="player">
+        <wistia-player media-id="qsegbuwkuk" aspect="0.5625"></wistia-player>
       </div>
     </div>
 
@@ -160,16 +161,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" id="ckopen">Cookie settings</button>
   </div>
 </footer>
-
-<script>
-(function(){
-var p=document.getElementById('player'),id=(p.getAttribute('data-media-id')||'').trim();
-if(!/^[a-z0-9]+$/i.test(id))return;
-var s=document.createElement('script');s.src='https://fast.wistia.com/player.js';s.async=true;document.head.appendChild(s);
-var e=document.createElement('script');e.src='https://fast.wistia.com/embed/'+id+'.js';e.type='module';e.async=true;document.head.appendChild(e);
-p.innerHTML='<wistia-player media-id="'+id+'" aspect="1.7777777777777777"></wistia-player>';
-})();
-</script>
 
 <div class="ck" id="ck" role="dialog" aria-labelledby="cktitle" aria-describedby="cktext" hidden>
   <h2 id="cktitle">Cookies on Bright Hat Media</h2>
